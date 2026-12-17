@@ -167,7 +167,7 @@
          *                   boot on the trackball node below)
          *   mouse_gesture - active only while L is held; suppresses
          *                   movement downstream during an active gesture
-         *   temp_layer    - auto-mouse-layer -> MOUSE(1), 1000ms timeout,
+         *   temp_layer    - auto-mouse-layer -> MOUSE(1), 700ms timeout,
          *                   excludes J/K/L with 300ms prior-idle requirement
          *
          * No inertia on cursor movement -- confirmed not wanted. */
@@ -175,7 +175,7 @@
                             &zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)
                             &mouse_runtime_input_processor
                             &zip_mouse_gesture
-                            &zip_temp_layer 1 1000>;
+                            &zip_temp_layer 1 700>;
 
         /* SCROLL layer (index5, entered via the J+K combo) override:
          * same deadzone/orientation/gesture handling, but XY is mapped
