@@ -16,6 +16,7 @@ include:
   # Peripheral (left) — single variant
   - board: xiao_ble/nrf52840/zmk
     shield: aerogu34_left rgbled_adapter
+    snippet: web-firmware-updater-usb
     artifact-name: aerogu34_left
 
   # BLE pairing reset
