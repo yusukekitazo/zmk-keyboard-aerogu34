@@ -50,21 +50,20 @@
  * typing-misfire prevention. AML layer/timeout are build-time fixed
  * (not Studio-editable) as a result -- confirmed not needed.
  *
- * J/K/Lをタイプした直後300ms以内はAMLが発動しない(トラボ誤爆防止)。
+ * キーをタイプした直後300ms以内はAMLが発動しない(トラボ誤爆防止)。
  * J = MOUSEレイヤーの左クリック(MB1)、K = 右クリック(MB2)、
- * L = ジェスチャー起動(長押し)。J+Kの同時押しはスクロールコンボ。
+ * L = ジェスチャー起動(長押し)。
+ * スクロールはMOUSEレイヤー中のG長押し(&mo 5、keymap参照)。
+ * Gをexcluded-positionsに入れて、Gを押してもMOUSEレイヤーが
+ * 解除されないようにする。J+Kコンボは廃止した
+ * (コンボ判定待ちでJ/Kクリックが遅れるため、2026-12-18)。
  * SCROLLレイヤー(下のscroller_v)では意図的にこのAMLを外している
  * (すでにSCROLLレイヤーにいる間はMOUSEレイヤーへ切り替える必要がない)。
  *
- * timeout 700->1000ms (2026-12-18): ボール停止から700msでMOUSEが切れ、
- * 狙ってからJを押すと文字入力になり、寿司打(WebGL)のスタートを
- * クリックできなかった。ダブルクリックも2回目が間に合わなかった。
- * 2000msは長すぎるため1000msにした。
- * excluded-positions以外のキー(J/K/L以外)を押せば即解除されるので、
- * 長くしても通常タイプへの影響は「ボール直後にJ/K/Lから打ち始める」
- * 場合に限られる。 */
+ * timeoutは700ms。excluded-positions以外のキーを押せば即解除される。 */
 &zip_temp_layer {
     excluded-positions = <
+        14 // G (MOUSEレイヤー中のスクロール入口)
         16 // J
         17 // K
         18 // L
@@ -176,7 +175,7 @@
          *   mouse_gesture - active only while L is held; suppresses
          *                   movement downstream during an active gesture
          *   temp_layer    - auto-mouse-layer -> MOUSE(1), 700ms timeout,
-         *                   excludes J/K/L with 300ms prior-idle requirement
+         *                   excludes G/J/K/L with 300ms prior-idle requirement
          *
          * No inertia on cursor movement -- confirmed not wanted. */
         input-processors = <&deadzone_processor
@@ -185,7 +184,7 @@
                             &zip_mouse_gesture
                             &zip_temp_layer 1 700>;
 
-        /* SCROLL layer (index5, entered via the J+K combo) override:
+        /* SCROLL layer (index5, entered by holding G in MOUSE layer) override:
          * same deadzone/orientation/gesture handling, but XY is mapped
          * to scroll and run through the inertia processor instead of
          * mouse_runtime/temp-layer (already intentionally in this

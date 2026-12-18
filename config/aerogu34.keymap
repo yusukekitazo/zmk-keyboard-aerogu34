@@ -52,21 +52,18 @@
             timeout-ms = <150>;
         };
 
-        /* J+K 同時押し: SCROLLレイヤー */
-
-        /* timeout 150->50ms (2026-12-18): 150msだとJ/K単独クリックが
-         * コンボ判定待ちで150ms遅れ、ボール移動中にクリックが効かない/
-         * ずれる。誤発動対策前の50msに戻す。layers<0 1>は維持
-         * (MOUSEレイヤー中もスクロールに入れるため)。
-         * require-prior-idleも元の150msに戻し、直前にキーを打っていたら
-         * コンボ判定せず即クリックにする(ダブルクリック対策)。 */
-        scroll {
-            bindings = <&mo 5>;
-            key-positions = <16 17>;
-            layers = <0 1>;
-            timeout-ms = <50>;
-            require-prior-idle-ms = <150>;
-        };
+        /* スクロール入口はJ+Kコンボを廃止し、MOUSEレイヤー中の
+         * Gキー長押し(&mo 5、下のMOUSEレイヤー参照)に変更
+         * (2026-12-18)。
+         * 理由: コンボがある限りJ/K単独クリックはtimeout分
+         * (150ms)判定待ちで遅れ、ボール移動中クリック・
+         * ダブルクリック・寿司打スタートが効かない。
+         * timeout 50msは同時押しがシビアで無理。ZMKコンボには
+         * 単独キーを即時発火させる設定がない(slow-releaseは
+         * 離す側の話)ため、入口をクリックキーから分離する。
+         * 使い方: ボールを少し動かしてMOUSEレイヤーに入ってから、
+         * 左手人差し指でGを押しながらボールを転がすとスクロール。
+         * Gを離せばMOUSEレイヤーに戻る。J/Kクリックは即時。 */
 
         control {
             bindings = <&kp LEFT_CONTROL>;
@@ -347,7 +344,7 @@
             display-name = "Mouse";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &mkp MB1  &mkp MB2  &trans  &trans
+&trans  &trans  &trans  &trans  &mo 5   &trans  &mkp MB1  &mkp MB2  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans    &trans    &trans  &trans
 &trans  &trans                          &trans  &trans
             >;
