@@ -43,6 +43,15 @@
             timeout-ms = <150>;
         };
 
+
+        /* 左外側サム(SPACE)+右外側サム(IME)同時押し: Studioアンロック */
+        studio_unlock_combo {
+            bindings = <&studio_unlock>;
+            key-positions = <30 33>;
+            layers = <0>;
+            timeout-ms = <150>;
+        };
+
         /* J+K 同時押し: SCROLLレイヤー */
 
         scroll {
