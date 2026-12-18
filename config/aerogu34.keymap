@@ -54,11 +54,18 @@
 
         /* J+K 同時押し: SCROLLレイヤー */
 
+        /* timeout 150->50ms (2026-12-18): 150msだとJ/K単独クリックが
+         * コンボ判定待ちで150ms遅れ、ボール移動中にクリックが効かない/
+         * ずれる。誤発動対策前の50msに戻す。layers<0 1>は維持
+         * (MOUSEレイヤー中もスクロールに入れるため)。
+         * require-prior-idleも元の150msに戻し、直前にキーを打っていたら
+         * コンボ判定せず即クリックにする(ダブルクリック対策)。 */
         scroll {
             bindings = <&mo 5>;
             key-positions = <16 17>;
             layers = <0 1>;
-            timeout-ms = <150>;
+            timeout-ms = <50>;
+            require-prior-idle-ms = <150>;
         };
 
         control {
