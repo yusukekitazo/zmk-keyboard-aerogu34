@@ -56,7 +56,7 @@
             bindings = <&kp LEFT_CONTROL>;
             key-positions = <20 21>;
             layers = <0>;
-            timeout-ms = <40>;
+            timeout-ms = <150>;
             slow-release;
         };
 
@@ -64,7 +64,7 @@
             bindings = <&kp LEFT_ALT>;
             key-positions = <21 22>;
             layers = <0>;
-            timeout-ms = <40>;
+            timeout-ms = <150>;
             slow-release;
         };
 
@@ -72,7 +72,7 @@
             bindings = <&kp LEFT_GUI>;
             key-positions = <22 23>;
             layers = <0>;
-            timeout-ms = <40>;
+            timeout-ms = <150>;
             slow-release;
         };
 
@@ -80,7 +80,7 @@
             bindings = <&kp TAB>;
             key-positions = <27 28>;
             layers = <0>;
-            timeout-ms = <40>;
+            timeout-ms = <150>;
         };
 
         /* ジェスチャー起動は「Lキー長押し」(下の gesture_l ホールドタップ)に
