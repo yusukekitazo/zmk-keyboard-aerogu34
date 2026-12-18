@@ -18,6 +18,11 @@ include:
     shield: aerogu34_left rgbled_adapter
     snippet: web-firmware-updater-usb
     artifact-name: aerogu34_left
+    # workspace is not registered as a Zephyr module (BOARD_ROOT only, see
+    # build.yml), so zephyr/module.yml snippet_root is never read and the
+    # local snippets/ copy is not discovered. Point SNIPPET_ROOT at the
+    # workspace root (relative to zmk/app, the application source dir).
+    cmake-args: -DSNIPPET_ROOT=../..
 
   # BLE pairing reset
   - board: xiao_ble/nrf52840/zmk
