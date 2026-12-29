@@ -16,6 +16,12 @@ manifest:
     - name: yusukekitazo
       url-base: https://github.com/yusukekitazo
   projects:
+    - name: zmk-layout-shift
+      url: https://github.com/kot149/zmk-layout-shift
+      revision: 48cf0ab8d322c2d04b3a1bd47431f0eeb7f4e0c9
+    - name: zmk-aerogu-host
+      url: https://github.com/yusukekitazo/aerogu-battery-android
+      revision: 95ed646dcaf9ca977c6a565abff5b40ca0469205
     # ZMK: cormoran fork, main+dya = Custom Studio Protocol base per the
     # official developer guide (レベル2)
     - name: zmk

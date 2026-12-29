@@ -7,6 +7,14 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <aerogu_host.dtsi>
+
+/* 接続先ごとの設定: USB、BT_SEL 0〜4。aerogu Studioが書き換えます */
+&aerogu_host {
+    command = <0 0 0 0 0 0>;
+    jis = <0 0 1 0 0 0>;
+    os-jis = <0 0 0>;
+};
 
 &mmv {
     delay-ms = <20>;
