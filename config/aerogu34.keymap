@@ -12,7 +12,7 @@
 /* 接続先ごとの設定: USB、BT_SEL 0〜4。aerogu Studioが書き換えます */
 &aerogu_host {
     command = <0 0 0 0 0 0>;
-    jis = <0 1 1 0 0 0>;
+    jis = <0 0 1 0 0 0>;
     os-jis = <0 0 0>;
 };
 
