@@ -13,7 +13,7 @@
 &aerogu_host {
     command = <0 0 0 0 0 0>;
     jis = <0 1 1 0 0 0>;
-    os-jis = <0 0 0>;
+    os-jis = <1 1 1>;
 };
 
 &mmv {
